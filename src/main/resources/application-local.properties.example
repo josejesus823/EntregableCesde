@@ -1,0 +1,7 @@
+# Copia este archivo como "application-local.properties" (en la misma carpeta) y
+# coloca ahi tus valores reales. Ese archivo esta en .gitignore y nunca se sube.
+#
+# cp application-local.properties.example application-local.properties
+
+DB_PASSWORD=tu_password_local_de_postgres
+JWT_SECRET=genera-una-clave-aleatoria-de-al-menos-32-caracteres

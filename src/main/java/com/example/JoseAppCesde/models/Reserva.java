@@ -3,25 +3,39 @@ package com.example.JoseAppCesde.models;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.UUID;
 
 @Entity
-@Table(name = "reserva")
+@Table(name = "reservas")
 public class Reserva {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-    private LocalDateTime date;
-    private Integer time;
+
+    @Column(nullable = false)
+    private LocalDate fecha;
+
+    @Column(nullable = false)
+    private LocalTime hora;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "espacio_id", nullable = false)
+    private Espacio espacio;
+
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
 
     public Reserva() {
     }
 
-    public Reserva(UUID id, LocalDateTime date, Integer time) {
+    public Reserva(UUID id, LocalDate fecha, LocalTime hora, Espacio espacio, Usuario usuario) {
         this.id = id;
-        this.date = date;
-        this.time = time;
+        this.fecha = fecha;
+        this.hora = hora;
+        this.espacio = espacio;
+        this.usuario = usuario;
     }
 
     public UUID getId() {
@@ -32,19 +46,35 @@ public class Reserva {
         this.id = id;
     }
 
-    public LocalDateTime getDate() {
-        return date;
+    public LocalDate getFecha() {
+        return fecha;
     }
 
-    public void setDate(LocalDateTime date) {
-        this.date = date;
+    public void setFecha(LocalDate fecha) {
+        this.fecha = fecha;
     }
 
-    public Integer getTime() {
-        return time;
+    public LocalTime getHora() {
+        return hora;
     }
 
-    public void setTime(Integer time) {
-        this.time = time;
+    public void setHora(LocalTime hora) {
+        this.hora = hora;
+    }
+
+    public Espacio getEspacio() {
+        return espacio;
+    }
+
+    public void setEspacio(Espacio espacio) {
+        this.espacio = espacio;
+    }
+
+    public Usuario getUsuario() {
+        return usuario;
+    }
+
+    public void setUsuario(Usuario usuario) {
+        this.usuario = usuario;
     }
 }
